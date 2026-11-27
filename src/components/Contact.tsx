@@ -188,10 +188,10 @@ export const Contact: React.FC<ContactProps> = ({ onOpenResume }) => {
             <div className="p-4 bg-[#101B2D] border border-[#22D3EE]/40 rounded-[4px] flex items-center justify-between gap-3">
               <div>
                 <span className="font-mono text-xs font-semibold text-[#F8FAFC] block">
-                  Charan_Madala_PD.pdf
+                  Charan_Madala_VLSI_Physical_Design_Resume.pdf
                 </span>
                 <span className="text-[11px] font-mono text-[#94A3B8]">
-                  Verified PDF Résumé (106 KB)
+                  Verified PDF Résumé (109 KB)
                 </span>
               </div>
               <div className="flex items-center gap-2">

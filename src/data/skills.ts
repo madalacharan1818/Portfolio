@@ -34,31 +34,31 @@ export const skillCategories: SkillCategory[] = [
         details: 'Mapping RTL Verilog onto target technology standard-cell libraries while adhering to timing, area, and power budgets.',
       },
       {
-        name: 'Floorplanning & Macro Placement',
-        details: 'Core aspect ratio selection, core-to-IO boundary margins, 24-macro clustering, channel sizing, and placement keepouts/halos.',
+        name: 'Floorplan & Macro Placement',
+        details: 'Core aspect ratio selection, core-to-IO boundary margins, 24-macro SRAM clustering, channel sizing, and placement keepout halos.',
       },
       {
         name: 'Power Planning (PDN)',
-        details: 'Core rings, mesh stripes across intermediate and top metal layers, standard-cell followpins and rails to ensure low IR drop.',
+        details: 'Core rings, mesh stripes across intermediate and top metal layers, standard-cell followpins, and 0-DRC power rails for low IR drop.',
       },
       {
-        name: 'Standard Cell Placement',
-        details: 'Timing-driven and congestion-aware placement, scan chain reordering, hotspot containment, and density balancing.',
+        name: 'Physical-Aware Synthesis & Placement',
+        details: 'Floorplan-guided synthesis (syn_map -physical / syn_opt -spatial), congestion-aware standard-cell placement, hotspot containment, and density balancing.',
       },
       {
-        name: 'Clock Tree Synthesis (CTS)',
-        details: 'Clock tree modeling, buffer/inverter tree insertion, clock skew reduction, insertion delay balancing, and clock transition control.',
+        name: 'Useful Skew CTS & Post-Route Opt',
+        details: 'Clock tree modeling, Useful Skew CTS insertion, Post-Route RC extraction, hold fixing, and DRV cleanup.',
       },
       {
-        name: 'Congestion & Routability Analysis',
-        details: 'Gcell track utilization analysis, overflow mitigation, hotspot normalization, and pin access verification.',
+        name: 'Congestion, DRC & Routability Analysis',
+        details: 'Gcell track utilization analysis, overflow mitigation, hotspot normalization, pin access verification, and DRC Signoff.',
       },
     ],
   },
   {
     id: 'fundamentals',
     name: 'Hardware Design & Silicon Fundamentals',
-    description: 'Theoretical grounding in solid-state devices, digital microarchitecture, and timing signoff.',
+    description: 'Theoretical grounding in solid-state devices, digital microarchitecture, and Signoff STA.',
     skills: [
       {
         name: 'Verilog HDL',
@@ -66,11 +66,11 @@ export const skillCategories: SkillCategory[] = [
       },
       {
         name: 'Static Timing Analysis (STA)',
-        details: 'Setup and hold check formulation, data path vs clock path delay calculation, clock jitter, uncertainty, and slack closure.',
+        details: 'Dual-corner MMMC setup and hold analysis, OCV derating, CPPR, clock uncertainty, and Post-Route WNS/TNS optimization.',
       },
       {
         name: 'Clock Domains & SDC Constraints',
-        details: 'Master clocks, generated clocks, divide-by-N logic, asynchronous domain grouping, multicycle paths, and false paths.',
+        details: 'Master clocks, generated clocks, divide-by-N logic, asynchronous domain grouping, multicycle paths, and false-arc disables.',
       },
       {
         name: 'CMOS Circuit Fundamentals',

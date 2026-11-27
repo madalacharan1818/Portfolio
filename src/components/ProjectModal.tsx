@@ -52,7 +52,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             <span className="text-[#334155]">/</span>
             <span
               className={`font-mono text-[11px] font-semibold tracking-wider ${
-                project.statusType === 'progress' ? 'text-[#F59E0B]' : 'text-[#22D3EE]'
+                project.statusType === 'signoff'
+                  ? 'text-emerald-400'
+                  : project.statusType === 'progress'
+                  ? 'text-[#F59E0B]'
+                  : 'text-[#22D3EE]'
               }`}
             >
               STATUS: {project.status.toUpperCase()}

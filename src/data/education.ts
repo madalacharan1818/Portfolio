@@ -8,12 +8,12 @@ export const educationList: EducationItem[] = [
     institution: 'Sumedha IT',
     location: 'Hyderabad, India',
     period: 'June 2026 – December 2026',
-    result: 'In Progress / Completed Modules',
+    result: 'Completed Core PnR & STA Modules',
     type: 'training',
     highlights: [
-      'Comprehensive RTL-to-GDS implementation training using Cadence Genus and Innovus.',
-      'Rigorous execution of floorplanning, macro placement & halos, power grid planning, timing-driven placement, and clock tree synthesis.',
-      'Active development of Tcl scripts and Linux pipelines for EDA run automation and report generation.',
+      'Comprehensive RTL-to-GDSII PnR implementation training using Cadence Genus and Innovus.',
+      'Hands-on execution of Floorplan design, macro placement & halos, power grid planning, Physical-Aware Synthesis, Useful Skew CTS, and Post-Route Signoff.',
+      'Development of Tcl scripts and Linux pipelines for EDA flow automation and PPA report extraction.',
     ],
   },
   {

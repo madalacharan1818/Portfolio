@@ -7,25 +7,25 @@ export const About: React.FC = () => {
       icon: Cpu,
       title: 'RTL-to-GDSII Physical Implementation',
       description:
-        'Hands-on execution of full ASIC physical design flow from Verilog RTL elaboration through synthesis, floorplanning, placement, and clock tree synthesis using Cadence Genus and Innovus.',
+        'Hands-on execution of the ASIC PnR flow from Verilog RTL elaboration through Physical-Aware Synthesis, Floorplan design, placement, Useful Skew CTS, and Post-Route Signoff in Cadence Genus and Innovus.',
     },
     {
       icon: Zap,
-      title: 'Macro Placement & Power Distribution',
+      title: 'Macro Floorplan & Power Distribution',
       description:
-        'Architecting robust chip floorplans with 24 memory macros, calculating routing channels, establishing keepout halos, and constructing low-IR-drop power rings and stripes.',
+        'Architecting low-congestion Floorplan topologies with 24 SRAM macros, sizing routing channels, establishing keepout halos, and constructing DRC-clean power rings and stripes.',
     },
     {
       icon: Target,
       title: 'Timing-Driven Placement & Congestion',
       description:
-        'Analyzing Gcell routing tracks and standard cell density maps to identify hotspots early, mitigating routing overflow while preserving setup and hold timing margins.',
+        'Analyzing Gcell routing tracks and standard-cell density maps to isolate hotspots early, mitigating overflow to 0.02% H / 0.15% V while tightening setup and hold slack.',
     },
     {
       icon: GitBranch,
       title: 'Clock Domains & SDC Timing Constraints',
       description:
-        'Developing precise Synopsys Design Constraints (SDC) for single-domain and multi-clock systems, modeling generated clocks, false paths, and clock uncertainty.',
+        'Developing precise SDC timing constraints for single-domain and multi-clock systems, modeling multicycle paths, OCV derating, CPPR, generated clocks, and false arcs.',
     },
     {
       icon: Terminal,
@@ -63,7 +63,7 @@ export const About: React.FC = () => {
                 Electronics and Communication graduate building a dedicated career in VLSI Physical Design, with a solid foundation in CMOS technology, digital logic design, and Verilog HDL.
               </p>
               <p className="text-sm sm:text-base text-[#94A3B8] leading-relaxed">
-                Possesses hands-on RTL-to-GDS implementation experience across Cadence Genus and Cadence Innovus. Practical exposure includes synthesis, floorplanning, macro placement, power planning, standard-cell placement, and clock tree synthesis, proven on the 64-bit CVA6 RISC-V processor (approx. 100K instances, 24 macros), an AES cryptographic hardware block, and multi-clock synthesis test cases.
+                Possesses hands-on RTL-to-GDSII implementation experience across Cadence Genus and Cadence Innovus. Practical exposure spans Physical-Aware Synthesis, Floorplan design, macro placement, power planning, standard-cell placement, Useful Skew CTS, Post-Route optimization, and DRC verification—proven on the 64-bit CVA6 RISC-V core (~200,200 leaf instances, 24 SRAM macros, 667 MHz), an AES cryptographic block, and multi-clock synthesis test cases.
               </p>
             </div>
 
@@ -73,7 +73,7 @@ export const About: React.FC = () => {
                 Career Goal &amp; Long-Term Trajectory
               </div>
               <p className="text-sm text-[#D8E3FC] leading-relaxed">
-                To grow as a high-impact Physical Design Engineer by contributing to block- and chip-level implementation, deepening technical mastery in timing optimization, clock tree synthesis, and timing closure on advanced, high-performance designs, progressing toward sign-off and complete physical design flow ownership.
+                To grow as a high-impact Physical Design Engineer by contributing to block- and chip-level PnR implementation, deepening technical mastery in STA timing convergence, Useful Skew CTS, and Post-Route optimization on advanced nodes toward full Signoff ownership.
               </p>
             </div>
           </div>

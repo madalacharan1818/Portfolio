@@ -42,12 +42,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onOpenImage }) => {
 
             {/* Display Headline */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F8FAFC] leading-[1.1] text-balance">
-              Transforming Complex RTL into High-Performance <span className="text-[#22D3EE]">Silicon Silicon Realities.</span>
+              Transforming Complex RTL into High-Performance <span className="text-[#22D3EE]">Silicon Realities.</span>
             </h1>
 
             {/* Narrative Summary */}
             <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed max-w-2xl font-normal">
-              Electronics and Communication graduate specializing in RTL-to-GDSII physical implementation. Hands-on experience executing floorplanning, 24-macro placement, power distribution networks, standard-cell placement, and clock tree synthesis on the 64-bit CVA6 RISC-V processor and high-speed cryptographic cores.
+              Electronics and Communication graduate specializing in RTL-to-GDSII physical implementation. Hands-on experience executing Physical-Aware Synthesis, 24-macro Floorplan architecture, power distribution networks, placement, Useful Skew CTS, Post-Route optimization, and 0-DRC Signoff verification on the 64-bit CVA6 RISC-V core alongside high-speed cryptographic blocks.
             </p>
 
             {/* Primary Action Row */}
@@ -117,7 +117,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onOpenImage }) => {
             </div>
           </div>
 
-          {/* Right Column: Interactive Silicon Floorplan with 24 Macros, Std Cells, and Metal Layers */}
+          {/* Right Column: Interactive Silicon Floorplan with 24 SRAM Macros, Std Cells, and Metal Layers */}
           <div className="lg:col-span-5">
             <SiliconFloorplanViewer onOpenImage={onOpenImage} />
           </div>
@@ -130,10 +130,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onOpenImage }) => {
               Design Scale
             </span>
             <span className="font-mono text-2xl lg:text-3xl font-bold text-[#F8FAFC] tabular-nums">
-              ~100K
+              ~200,200
             </span>
             <span className="block text-xs text-[#94A3B8] mt-1 font-mono">
-              Instances (CVA6 Core)
+              Leaf Instances (CVA6 Core)
             </span>
           </div>
 
@@ -145,7 +145,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onOpenImage }) => {
               24 Macros
             </span>
             <span className="block text-xs text-[#94A3B8] mt-1 font-mono">
-              Floorplanned &amp; Placed
+              SRAM Floorplan · 57.58% Util.
             </span>
           </div>
 
@@ -154,22 +154,22 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onOpenImage }) => {
               Target Clock Period
             </span>
             <span className="font-mono text-2xl lg:text-3xl font-bold text-[#F8FAFC] tabular-nums">
-              1.5 ns
+              1.500 ns
             </span>
             <span className="block text-xs text-[#94A3B8] mt-1 font-mono">
-              Single Domain Constraints
+              667 MHz · Dual-Corner MMMC
             </span>
           </div>
 
           <div className="p-4 bg-[#1E293B] border border-[#334155] rounded-[4px]">
             <span className="block font-mono text-[11px] text-[#94A3B8] tracking-wider uppercase mb-1">
-              Implementation Flow
+              Post-Route Signoff
             </span>
-            <span className="font-mono text-xl lg:text-2xl font-bold text-[#F59E0B] tracking-tight">
-              CTS In Progress
+            <span className="font-mono text-xl lg:text-2xl font-bold text-emerald-400 tracking-tight">
+              0 DRC · 0 Glitch
             </span>
             <span className="block text-xs text-[#94A3B8] mt-1 font-mono">
-              Cadence Innovus &amp; Genus
+              reg2reg WNS: -0.022 ns
             </span>
           </div>
         </div>

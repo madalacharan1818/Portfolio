@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { galleryItems } from '../data/gallery';
 import { GalleryItem } from '../types/portfolio';
-import { Maximize2, Cpu, Terminal, Filter, ZoomIn } from 'lucide-react';
+import { TclCodeBlock } from './TclCodeBlock';
+import { Maximize2, ZoomIn } from 'lucide-react';
 
 interface ProjectGalleryProps {
   onOpenLightbox: (item: GalleryItem) => void;
@@ -12,10 +13,10 @@ export const ProjectGallery: React.FC<ProjectGalleryProps> = ({ onOpenLightbox }
 
   const categories = [
     'All',
-    'CVA6 Floorplan',
-    'Congestion',
-    'Density',
-    'Terminal Telemetry',
+    'Timing Telemetry',
+    'Floorplan & Physical Synth',
+    'Congestion & Routing',
+    'Density & Area',
   ];
 
   const filteredItems =
@@ -32,13 +33,13 @@ export const ProjectGallery: React.FC<ProjectGalleryProps> = ({ onOpenLightbox }
             <div className="flex items-center gap-2 text-xs font-mono text-[#22D3EE] uppercase tracking-wider mb-2">
               <span>05. EDA Artifacts &amp; Verification</span>
               <span className="text-[#334155]">/</span>
-              <span className="text-[#94A3B8]">Cadence Innovus Screenshots</span>
+              <span className="text-[#94A3B8]">Cadence Genus &amp; Innovus Telemetry</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold text-[#F8FAFC] tracking-tight">
-              Implementation Gallery.
+              Implementation &amp; Timing Telemetry Gallery.
             </h2>
             <p className="mt-2 text-sm sm:text-base text-[#94A3B8]">
-              High-resolution captures of floorplan layouts, macro spacing, routing congestion heatmaps, and command-line execution telemetry.
+              Full-resolution Cadence Genus &amp; Innovus captures spanning RTL synthesis, multicycle SDC, Macro Floorplan, Physical-Aware Synthesis, Useful Skew CTS, Post-Route STA telemetry, and 0-DRC Signoff.
             </p>
           </div>
 
@@ -69,22 +70,35 @@ export const ProjectGallery: React.FC<ProjectGalleryProps> = ({ onOpenLightbox }
               className="bg-[#1E293B] border border-[#334155] hover:border-[#22D3EE] rounded-[4px] overflow-hidden group cursor-pointer transition-all flex flex-col justify-between"
             >
               <div>
-                {/* Image Container with Aspect Ratio and Overlay */}
+                {/* Visual Container: Dark Syntax-Highlighted Tcl or EDA Image */}
                 <div className="relative aspect-[4/3] bg-[#081325] overflow-hidden border-b border-[#334155]">
-                  <img
-                    src={item.imagePath}
-                    alt={item.title}
-                    className="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-300"
-                  />
+                  {item.codeSnippet ? (
+                    <TclCodeBlock
+                      compact
+                      filename={item.codeSnippet.filename}
+                      language={item.codeSnippet.language}
+                      lines={item.codeSnippet.lines}
+                    />
+                  ) : (
+                    <img
+                      src={item.imagePath}
+                      alt={item.title}
+                      className="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-300"
+                    />
+                  )}
                   <div className="absolute inset-0 bg-[#101B2D]/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
                     <span className="px-3 py-1.5 text-xs font-mono bg-[#1E293B] border border-[#22D3EE] text-[#22D3EE] rounded-[4px] flex items-center gap-2 shadow-lg">
                       <ZoomIn className="w-3.5 h-3.5" />
-                      <span>Inspect in Lightbox</span>
+                      <span>
+                        {item.codeSnippet
+                          ? `Inspect ${item.codeSnippet.language.toUpperCase()} Script`
+                          : 'Inspect in Lightbox'}
+                      </span>
                     </span>
                   </div>
 
                   {/* Stage tag overlay */}
-                  <div className="absolute top-2 left-2 px-2 py-0.5 bg-[#101B2D]/90 border border-[#334155] text-[10px] font-mono text-[#22D3EE] rounded-[2px]">
+                  <div className="absolute top-2 left-2 px-2 py-0.5 bg-[#101B2D]/95 border border-[#334155] text-[10px] font-mono text-[#22D3EE] rounded-[2px]">
                     {item.stage}
                   </div>
                 </div>

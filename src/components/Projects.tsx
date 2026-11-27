@@ -2,6 +2,7 @@ import React from 'react';
 import { projectsData } from '../data/projects';
 import { ProjectData } from '../types/portfolio';
 import { Cpu, ArrowRight, Clock, Layers, ShieldCheck, ExternalLink, Image as ImageIcon } from 'lucide-react';
+import { CVA6CaseStudy } from './CVA6CaseStudy';
 
 interface ProjectsProps {
   onSelectProject: (project: ProjectData) => void;
@@ -23,10 +24,10 @@ export const Projects: React.FC<ProjectsProps> = ({
             <span className="text-[#94A3B8]">Physical Design Projects</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold text-[#F8FAFC] tracking-tight">
-            Tapeout-Ready Silicon Implementations &amp; Case Studies.
+            Signoff-Focused Silicon Implementations &amp; Case Studies.
           </h2>
           <p className="mt-3 text-sm sm:text-base text-[#94A3B8]">
-            Physical synthesis, macro floorplanning, placement, and constraint engineering executed across processor cores and hardware IP blocks.
+            Physical-Aware Synthesis, Macro Floorplanning, Useful Skew CTS, and Post-Route Signoff executed across processor cores and cryptographic IP blocks.
           </p>
         </div>
 
@@ -52,7 +53,9 @@ export const Projects: React.FC<ProjectsProps> = ({
                     <div className="flex items-center gap-2">
                       <span
                         className={`font-mono text-xs font-semibold px-2.5 py-1 rounded-[2px] ${
-                          project.statusType === 'progress'
+                          project.statusType === 'signoff'
+                            ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-400/40'
+                            : project.statusType === 'progress'
                             ? 'bg-[#F59E0B]/10 text-[#F59E0B] border border-[#F59E0B]/40'
                             : 'bg-[#22D3EE]/10 text-[#22D3EE] border border-[#22D3EE]/40'
                         }`}
@@ -131,16 +134,16 @@ export const Projects: React.FC<ProjectsProps> = ({
                         ))}
                       </div>
 
-                      {/* If flagship project, show screenshot previews with click to zoom */}
+                      {/* If flagship project, show 4 key milestone screenshot previews with click to zoom */}
                       {isFlagship && project.associatedImages.length > 0 && (
                         <div className="space-y-2">
                           <div className="flex items-center justify-between text-xs font-mono text-[#94A3B8]">
-                            <span>Cadence Layout Artifacts</span>
-                            <span className="text-[#22D3EE]">{project.associatedImages.length} Captures</span>
+                            <span>Key Milestone Signoff Visuals</span>
+                            <span className="text-[#22D3EE]">4 Core Views</span>
                           </div>
 
                           <div className="grid grid-cols-2 gap-2">
-                            {project.associatedImages.slice(0, 2).map((img, idx) => (
+                            {project.associatedImages.slice(0, 4).map((img, idx) => (
                               <div
                                 key={idx}
                                 onClick={(e) => {
@@ -148,12 +151,18 @@ export const Projects: React.FC<ProjectsProps> = ({
                                   onOpenImage(img.path, img.title);
                                 }}
                                 className="relative aspect-video bg-[#081325] border border-[#334155] hover:border-[#22D3EE] rounded-[2px] overflow-hidden cursor-pointer group/img"
+                                title={img.description}
                               >
                                 <img
                                   src={img.path}
                                   alt={img.title}
                                   className="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-300"
                                 />
+                                <div className="absolute inset-x-0 bottom-0 bg-[#081325]/90 px-1.5 py-0.5 border-t border-[#334155]/80">
+                                  <span className="block font-mono text-[9px] text-[#F8FAFC] truncate">
+                                    {img.title}
+                                  </span>
+                                </div>
                                 <div className="absolute inset-0 bg-[#101B2D]/50 opacity-0 group-hover/img:opacity-100 flex items-center justify-center transition-opacity">
                                   <ImageIcon className="w-4 h-4 text-[#22D3EE]" />
                                 </div>
@@ -164,6 +173,9 @@ export const Projects: React.FC<ProjectsProps> = ({
                       )}
                     </div>
                   </div>
+
+                  {/* Interactive 7-Stage CVA6 Case Study Embedded Directly inside CVA6 Section */}
+                  {isFlagship && <CVA6CaseStudy onOpenImage={onOpenImage} />}
                 </div>
 
                 {/* Bottom Action Bar */}

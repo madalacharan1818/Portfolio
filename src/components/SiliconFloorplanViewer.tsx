@@ -44,76 +44,56 @@ export const SiliconFloorplanViewer: React.FC<SiliconFloorplanViewerProps> = ({
     y: 620.2,
   });
 
-  // 24 SRAM Macros definitions based on CVA6 floorplan architecture
+  // 24 SRAM Macros definitions matching the CVA6 updated floorplan (6 left + 14 bottom + 4 right)
   // Die normalized: 0 to 1000 coordinate space
   const macros: MacroDef[] = useMemo(() => {
     const list: MacroDef[] = [];
 
-    // Left boundary: 6 SRAM macros (Cache tags & TLB memory blocks)
-    // Double column on left
+    // Left boundary: 6 SRAM macros (3 paired tag/TLB columns)
     const leftMacroNames = [
-      'sram_itlb_tag',
-      'sram_dtlb_tag',
+      'sram_itlb_tag_0',
+      'sram_itlb_tag_1',
       'sram_icache_tag_0',
       'sram_icache_tag_1',
       'sram_dcache_tag_0',
       'sram_dcache_tag_1',
     ];
     for (let i = 0; i < 6; i++) {
-      const col = i % 2;
-      const row = Math.floor(i / 2);
       list.push({
         id: `M_L${i + 1}`,
         name: leftMacroNames[i],
-        type: 'SRAM 128x64b',
-        x: 45 + col * 95,
-        y: 220 + row * 195,
-        w: 80,
-        h: 175,
-        orientation: col === 0 ? 'R0' : 'MY',
+        type: 'SRAM 256x45b',
+        x: 42 + i * 36,
+        y: 235,
+        w: 30,
+        h: 255,
+        orientation: i % 2 === 0 ? 'R0' : 'MY',
         pins: 48,
       });
     }
 
-    // Bottom boundary: 14 SRAM macros arranged in pairs across channels
-    // (Data arrays for L1 instruction & data caches)
-    const bottomMacroNames = [
-      'sram_icache_data_0',
-      'sram_icache_data_1',
-      'sram_icache_data_2',
-      'sram_icache_data_3',
-      'sram_dcache_data_0',
-      'sram_dcache_data_1',
-      'sram_dcache_data_2',
-      'sram_dcache_data_3',
-      'sram_branch_pred_0',
-      'sram_branch_pred_1',
-      'sram_btb_array_0',
-      'sram_btb_array_1',
-      'sram_ras_stack_0',
-      'sram_ras_stack_1',
-    ];
+    // Bottom boundary: 14 SRAM macros arranged across routed memory channels
     for (let i = 0; i < 14; i++) {
-      const col = i;
+      const cacheTag = i < 7 ? `icache_data_${i}` : `dcache_data_${i - 7}`;
       list.push({
         id: `M_B${i + 1}`,
-        name: bottomMacroNames[i],
-        type: 'SRAM 512x32b',
-        x: 45 + col * 64,
+        name: `sram_${cacheTag}`,
+        type: 'SRAM 256x128b',
+        x: 42 + i * 51,
         y: 530,
-        w: 52,
+        w: 44,
         h: 420,
-        orientation: i % 2 === 0 ? 'R0' : 'MX',
+        orientation: i % 2 === 0 ? 'R0' : 'MY',
         pins: 64,
       });
     }
 
-    // Right boundary: 4 SRAM macros (Write-buffer & MMU scratchpads)
+    // Right boundary: 4 SRAM macros (2x2 Write-buffer & MMU scratchpads)
     const rightMacroNames = [
       'sram_wbuffer_0',
       'sram_wbuffer_1',
-      'sram_mmu_context_0',
-      'sram_mmu_context_1',
+      'sram_mmu_ctx_0',
+      'sram_mmu_ctx_1',
     ];
     for (let i = 0; i < 4; i++) {
       const col = i % 2;
@@ -121,12 +101,12 @@ export const SiliconFloorplanViewer: React.FC<SiliconFloorplanViewerProps> = ({
       list.push({
         id: `M_R${i + 1}`,
         name: rightMacroNames[i],
-        type: 'SRAM 256x32b',
-        x: 770 + col * 95,
-        y: 350 + row * 170,
-        w: 80,
-        h: 155,
-        orientation: 'MY',
+        type: 'SRAM 256x128b',
+        x: 775 + col * 92,
+        y: 355 + row * 305,
+        w: 84,
+        h: 290,
+        orientation: col === 0 ? 'R0' : 'MY',
         pins: 52,
       });
     }
@@ -150,29 +130,29 @@ export const SiliconFloorplanViewer: React.FC<SiliconFloorplanViewerProps> = ({
       {/* Top EDA Window Title Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#334155]">
         <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-[1px] bg-[#22D3EE] animate-pulse" />
+          <span className="w-2.5 h-2.5 rounded-[1px] bg-emerald-400" />
           <span className="font-mono text-xs font-semibold text-[#F8FAFC]">
-            INNOVUS 21.1 // CVA6_CORE_FLOORPLAN
+            INNOVUS 21.1 // CVA6_CORE_POSTROUTE
           </span>
           <span className="hidden sm:inline text-xs text-[#334155]">·</span>
           <span className="hidden sm:inline font-mono text-[11px] text-[#94A3B8]">
-            1.8mm × 1.8mm DIE
+            200,200 LEAF INSTS
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="font-mono text-[10px] px-2 py-0.5 rounded-[2px] bg-[#F59E0B]/10 border border-[#F59E0B]/40 text-[#F59E0B] font-semibold">
-            CTS_IN_PROGRESS
+          <span className="font-mono text-[10px] px-2 py-0.5 rounded-[2px] bg-emerald-500/10 border border-emerald-400/40 text-emerald-400 font-semibold">
+            POST_ROUTE · 0 DRC
           </span>
           {onOpenImage && (
             <button
               onClick={() =>
                 onOpenImage(
-                  '/assets/cva6/cva6_floorplan_macro_placement.jpeg',
-                  'Original Cadence Innovus CVA6 Floorplan'
+                  '/assets/cva6/stages/p21_img1.jpg',
+                  'Final Post-Route CVA6 Die Congestion Map (0 DRC)'
                 )
               }
               className="p-1 text-[#94A3B8] hover:text-[#22D3EE] border border-[#334155] rounded-[2px] transition-colors"
-              title="Inspect raw Cadence Innovus screenshot"
+              title="Inspect final Cadence Innovus CVA6 layout"
             >
               <Maximize2 className="w-3.5 h-3.5" />
             </button>
@@ -206,10 +186,10 @@ export const SiliconFloorplanViewer: React.FC<SiliconFloorplanViewerProps> = ({
               ? 'bg-[#152032] border-[#22D3EE] text-[#22D3EE]'
               : 'bg-[#101B2D] border-[#334155] text-[#94A3B8] opacity-50'
           }`}
-          title="Toggle ~100K standard cell placement rows"
+          title="Toggle ~200,200 standard cell placement rows"
         >
           <span className="w-2 h-2 rounded-[1px] bg-emerald-400" />
-          <span>Std Cells (~100K)</span>
+          <span>Std Cells (~200.2K)</span>
         </button>
 
         {/* Power Mesh Toggle */}
@@ -392,7 +372,7 @@ export const SiliconFloorplanViewer: React.FC<SiliconFloorplanViewerProps> = ({
             </g>
           )}
 
-          {/* Standard Cell Area Rows (~100K standard cell placement region) */}
+          {/* Standard Cell Area Rows (~200,200 leaf instances placement region) */}
           {showStdCells && (
             <g id="standardCellRegion">
               {/* Main logic core standard cell region: top corridor & center channel */}
@@ -623,12 +603,12 @@ export const SiliconFloorplanViewer: React.FC<SiliconFloorplanViewerProps> = ({
                     {/* If bottom macro, pins along top edge */}
                     {m.y >= 500 && (
                       <g>
-                        {Array.from({ length: 6 }).map((_, pi) => (
+                        {Array.from({ length: 5 }).map((_, pi) => (
                           <rect
                             key={`pin-t-${pi}`}
                             x={m.x + 5 + pi * 7}
                             y={m.y - 2}
-                            width="4"
+                            width="3.5"
                             height="4"
                             fill="#F59E0B"
                             stroke="#081325"
@@ -645,8 +625,8 @@ export const SiliconFloorplanViewer: React.FC<SiliconFloorplanViewerProps> = ({
                           <rect
                             key={`pin-r-${pi}`}
                             x={m.x + m.w - 2}
-                            y={m.y + 10 + pi * 18}
-                            width="4"
+                            y={m.y + 12 + pi * 28}
+                            width="3.5"
                             height="4"
                             fill="#F59E0B"
                             stroke="#081325"
@@ -663,7 +643,7 @@ export const SiliconFloorplanViewer: React.FC<SiliconFloorplanViewerProps> = ({
                           <rect
                             key={`pin-l-${pi}`}
                             x={m.x - 2}
-                            y={m.y + 10 + pi * 16}
+                            y={m.y + 16 + pi * 32}
                             width="4"
                             height="4"
                             fill="#F59E0B"
@@ -679,7 +659,7 @@ export const SiliconFloorplanViewer: React.FC<SiliconFloorplanViewerProps> = ({
                       x={m.x + m.w / 2}
                       y={m.y + m.h / 2 - 4}
                       fill={isHovered ? '#22D3EE' : '#F8FAFC'}
-                      fontSize="9"
+                      fontSize={m.w < 36 ? '6.5' : m.w < 60 ? '7.5' : '9'}
                       fontFamily="JetBrains Mono"
                       fontWeight="600"
                       textAnchor="middle"
@@ -688,9 +668,9 @@ export const SiliconFloorplanViewer: React.FC<SiliconFloorplanViewerProps> = ({
                     </text>
                     <text
                       x={m.x + m.w / 2}
-                      y={m.y + m.h / 2 + 8}
+                      y={m.y + m.h / 2 + 7}
                       fill="#94A3B8"
-                      fontSize="7"
+                      fontSize={m.w < 36 ? '5.5' : '6.5'}
                       fontFamily="JetBrains Mono"
                       textAnchor="middle"
                     >
@@ -872,12 +852,12 @@ export const SiliconFloorplanViewer: React.FC<SiliconFloorplanViewerProps> = ({
       {/* Bottom Telemetry & Console Status Quote */}
       <div className="mt-3 p-3 bg-[#101B2D] border border-[#334155] rounded-[2px] font-mono text-xs space-y-1">
         <div className="flex flex-wrap items-center justify-between text-[11px] text-[#22D3EE]">
-          <span>@innovus 35&gt; report_congestion -overflow</span>
-          <span className="text-[#F59E0B]">overflow: 2972 tracks</span>
+          <span>@innovus 29&gt; verify_drc &amp; report_congestion</span>
+          <span className="text-emerald-400">0 DRC · 0 Glitch · overflow: 452</span>
         </div>
         <div className="flex flex-wrap items-center justify-between text-[11px] text-[#94A3B8]">
-          <span>Usage: (22.9% H, 38.5% V)</span>
-          <span className="text-[#F8FAFC]">Normalized Hotspot: 1.04</span>
+          <span>Overflow: 0.02% H / 0.15% V · 57.58% final util.</span>
+          <span className="text-[#F8FAFC]">Hotspot Max: 0.52 | reg2reg WNS: -0.022 ns</span>
         </div>
       </div>
     </div>

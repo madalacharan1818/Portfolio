@@ -10,8 +10,11 @@ export interface ProjectData {
   title: string;
   subtitle: string;
   badge: string;
-  status: 'CTS In Progress' | 'Synthesis & Placement Completed' | 'Synthesis & SDC Verification Completed';
-  statusType: 'progress' | 'completed';
+  status:
+    | 'Post-Route & 0-DRC Verified'
+    | 'Synthesis & Placement Completed'
+    | 'Synthesis & SDC Verification Completed';
+  statusType: 'signoff' | 'progress' | 'completed';
   targetPeriod: string;
   targetFreq: string;
   scale: string;
@@ -76,11 +79,28 @@ export interface DensityData {
   }[];
 }
 
+export type GalleryCategory =
+  | 'Timing Telemetry'
+  | 'Floorplan & Physical Synth'
+  | 'Congestion & Routing'
+  | 'Density & Area'
+  | 'CVA6 Floorplan'
+  | 'Congestion'
+  | 'Density'
+  | 'Terminal Telemetry';
+
+export interface CodeSnippetData {
+  language: 'tcl' | 'sdc';
+  filename: string;
+  lines: string[];
+}
+
 export interface GalleryItem {
   id: string;
   title: string;
-  category: 'CVA6 Floorplan' | 'Congestion' | 'Density' | 'Terminal Telemetry';
+  category: GalleryCategory;
   imagePath: string;
+  codeSnippet?: CodeSnippetData;
   tool: string;
   stage: string;
   description: string;
@@ -98,4 +118,80 @@ export interface EducationItem {
   result: string;
   type: 'education' | 'training';
   highlights?: string[];
+}
+
+export interface TimingPathGroupRow {
+  group: string;
+  wns: string;
+  tns: string;
+  violatingPaths: string;
+  allPaths?: string;
+  highlight?: boolean;
+}
+
+export interface TimingReportBlock {
+  id: string;
+  title: string;
+  subtitle: string;
+  toolCommand: string;
+  headers: string[];
+  rows: TimingPathGroupRow[];
+  footerNotes: string[];
+}
+
+export interface HotspotBboxRow {
+  rank: number;
+  bbox: string;
+  score: string;
+  module: string;
+}
+
+export interface StageImageArtifact {
+  title: string;
+  caption: string;
+  path: string;
+  tag: string;
+  codeSnippet?: CodeSnippetData;
+}
+
+export interface BeforeAfterComparison {
+  title: string;
+  summary: string;
+  beforeLabel: string;
+  beforeMetric: string;
+  beforeImage: string;
+  beforeCaption: string;
+  afterLabel: string;
+  afterMetric: string;
+  afterImage: string;
+  afterCaption: string;
+}
+
+export interface CVA6StageData {
+  id: string;
+  stageNumber: number;
+  shortTitle: string;
+  title: string;
+  pdfPages: string;
+  edaTool: string;
+  summary: string;
+  whatPerformed: string[];
+  challengesObserved: string[];
+  transitionToNext: string;
+  keyMetrics: {
+    label: string;
+    value: string;
+    sublabel?: string;
+    accent?: 'cyan' | 'amber' | 'emerald' | 'slate';
+  }[];
+  comparison?: BeforeAfterComparison;
+  timingReports?: TimingReportBlock[];
+  hotspotSummary?: {
+    maxNormalized: string;
+    totalNormalized: string;
+    overflowSummary?: string;
+    densitySummary?: string;
+    bboxes: HotspotBboxRow[];
+  };
+  artifacts: StageImageArtifact[];
 }

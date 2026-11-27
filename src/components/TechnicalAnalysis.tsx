@@ -3,12 +3,8 @@ import { congestionMetrics, densityMetrics } from '../data/analysis';
 import {
   Activity,
   Layers,
-  BarChart3,
-  Terminal,
   Maximize2,
-  Info,
   CheckCircle,
-  AlertTriangle,
 } from 'lucide-react';
 
 interface TechnicalAnalysisProps {
@@ -68,13 +64,13 @@ export const TechnicalAnalysis: React.FC<TechnicalAnalysisProps> = ({ onOpenImag
           </div>
         </div>
 
-        {/* Status Disclaimer Notice */}
-        <div className="mb-8 p-3.5 bg-[#1E293B] border border-[#334155] rounded-[4px] flex items-start sm:items-center gap-3 text-xs font-mono text-[#94A3B8]">
-          <Info className="w-4 h-4 text-[#22D3EE] shrink-0 mt-0.5 sm:mt-0" />
+        {/* Status Signoff Notice */}
+        <div className="mb-8 p-3.5 bg-[#1E293B] border border-emerald-500/40 rounded-[4px] flex items-start sm:items-center gap-3 text-xs font-mono text-[#94A3B8]">
+          <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5 sm:mt-0" />
           <div className="flex-1">
-            <span className="text-[#F8FAFC] font-semibold">Intermediate Design State: </span>
+            <span className="text-[#F8FAFC] font-semibold">Final Post-Route Signoff Telemetry: </span>
             <span>
-              Telemetry reflects post-placement / global routing verification on the CVA6 RISC-V implementation before Clock Tree Synthesis (CTS). Values represent real tool output, not final sign-off closure.
+              Verified post-route congestion, wirelength, and hotspot analysis on the 24-macro 64-bit CVA6 RISC-V core (452 overflow tracks, 57.58% utilization, 0 DRC, 0 Glitch).
             </span>
           </div>
         </div>
@@ -89,10 +85,10 @@ export const TechnicalAnalysis: React.FC<TechnicalAnalysisProps> = ({ onOpenImag
                   Horizontal Usage
                 </span>
                 <span className="font-mono text-xl sm:text-2xl font-bold text-[#22D3EE] tabular-nums">
-                  {congestionMetrics.usageH}%
+                  {congestionMetrics.usageH.toFixed(1)}%
                 </span>
                 <span className="block font-mono text-[10px] text-[#94A3B8] mt-1">
-                  WL: 3.102e+06 µm
+                  WL: {congestionMetrics.wirelengthH_um} µm
                 </span>
               </div>
 
@@ -101,10 +97,10 @@ export const TechnicalAnalysis: React.FC<TechnicalAnalysisProps> = ({ onOpenImag
                   Vertical Usage
                 </span>
                 <span className="font-mono text-xl sm:text-2xl font-bold text-[#22D3EE] tabular-nums">
-                  {congestionMetrics.usageV}%
+                  {congestionMetrics.usageV.toFixed(1)}%
                 </span>
                 <span className="block font-mono text-[10px] text-[#94A3B8] mt-1">
-                  WL: 2.884e+06 µm
+                  WL: {congestionMetrics.wirelengthV_um} µm
                 </span>
               </div>
 
@@ -116,7 +112,7 @@ export const TechnicalAnalysis: React.FC<TechnicalAnalysisProps> = ({ onOpenImag
                   {congestionMetrics.overflowH}
                 </span>
                 <span className="block font-mono text-[10px] text-[#94A3B8] mt-1">
-                  0.03% Tracks
+                  {congestionMetrics.overflowHPercent.toFixed(2)}% Tracks
                 </span>
               </div>
 
@@ -128,7 +124,7 @@ export const TechnicalAnalysis: React.FC<TechnicalAnalysisProps> = ({ onOpenImag
                   {congestionMetrics.overflowV}
                 </span>
                 <span className="block font-mono text-[10px] text-[#94A3B8] mt-1">
-                  1.07% Tracks
+                  {congestionMetrics.overflowVPercent.toFixed(2)}% Tracks
                 </span>
               </div>
 
@@ -136,7 +132,7 @@ export const TechnicalAnalysis: React.FC<TechnicalAnalysisProps> = ({ onOpenImag
                 <span className="block font-mono text-[10px] text-[#94A3B8] uppercase">
                   Total Overflow
                 </span>
-                <span className="font-mono text-xl sm:text-2xl font-bold text-[#F59E0B] tabular-nums">
+                <span className="font-mono text-xl sm:text-2xl font-bold text-emerald-400 tabular-nums">
                   {congestionMetrics.totalOverflow}
                 </span>
                 <span className="block font-mono text-[10px] text-[#94A3B8] mt-1">
@@ -149,7 +145,7 @@ export const TechnicalAnalysis: React.FC<TechnicalAnalysisProps> = ({ onOpenImag
                   Max Hotspot
                 </span>
                 <span className="font-mono text-xl sm:text-2xl font-bold text-[#F8FAFC] tabular-nums">
-                  {congestionMetrics.normalizedMaxHotspot}
+                  {congestionMetrics.normalizedMaxHotspot.toFixed(2)}
                 </span>
                 <span className="block font-mono text-[10px] text-[#94A3B8] mt-1">
                   Normalized Area
@@ -161,7 +157,7 @@ export const TechnicalAnalysis: React.FC<TechnicalAnalysisProps> = ({ onOpenImag
                   Total Hotspot
                 </span>
                 <span className="font-mono text-xl sm:text-2xl font-bold text-[#F8FAFC] tabular-nums">
-                  {congestionMetrics.normalizedTotalHotspot}
+                  {congestionMetrics.normalizedTotalHotspot.toFixed(2)}
                 </span>
                 <span className="block font-mono text-[10px] text-[#94A3B8] mt-1">
                   Normalized Area
@@ -255,28 +251,28 @@ export const TechnicalAnalysis: React.FC<TechnicalAnalysisProps> = ({ onOpenImag
                     <li className="flex items-start gap-2">
                       <span className="text-[#22D3EE]">▸</span>
                       <span>
-                        <strong>Healthy Horizontal Routing:</strong> Horizontal overflow is only 68 tracks (0.03%), proving macro boundary channels provide generous horizontal routing track supply.
+                        <strong>Healthy Horizontal Routing:</strong> Horizontal overflow is only 47 tracks (0.02%), with 99.63% of horizontal Gcells retaining ≥ +5 spare tracks.
                       </span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-[#F59E0B]">▸</span>
                       <span>
-                        <strong>Localized Vertical Demand:</strong> 2,904 vertical overflow tracks (1.07%) stem from vertical pin access density above the macro interface, manageable through pin density de-clustering.
+                        <strong>Converged Vertical Demand:</strong> Vertical overflow converged to 405 tracks (0.15%), with 80.75% of vertical Gcells maintaining ≥ +5 remain tracks.
                       </span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-[#22D3EE]">▸</span>
                       <span>
-                        <strong>Hotspot Normalization:</strong> Max hotspot factor of 1.04 confirms localized hotspots are contained and do not cause global routability blockage.
+                        <strong>Hotspot Containment:</strong> Max hotspot factor of 0.52 (2.78 total) is localized within ex_stage_i and lsu_i with 0 DRC and 0 Glitch violations.
                       </span>
                     </li>
                   </ul>
                 </div>
               </div>
 
-              {/* Right Column: Original Screenshots Side-by-Side */}
+              {/* Right Column: Final Post-Route Screenshots */}
               <div className="lg:col-span-5 space-y-6">
-                {/* Cadence Innovus Congestion Heatmap */}
+                {/* Cadence Innovus Final Congestion Heatmap */}
                 <div className="bg-[#1E293B] border border-[#334155] rounded-[4px] p-5 space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
@@ -284,13 +280,13 @@ export const TechnicalAnalysis: React.FC<TechnicalAnalysisProps> = ({ onOpenImag
                         CVA6 Global Routing Congestion Heatmap
                       </h4>
                       <span className="text-[11px] font-mono text-[#22D3EE]">
-                        Cadence Innovus 21.1 GUI
+                        Final Post-Route Innovus GUI
                       </span>
                     </div>
                     <button
                       onClick={() =>
                         onOpenImage(
-                          '/assets/congestion/cva6_routing_congestion_map.jpeg',
+                          '/assets/cva6/stages/p21_img1.jpg',
                           'CVA6 Global Routing Congestion Heatmap'
                         )
                       }
@@ -304,30 +300,30 @@ export const TechnicalAnalysis: React.FC<TechnicalAnalysisProps> = ({ onOpenImag
                   <div
                     onClick={() =>
                       onOpenImage(
-                        '/assets/congestion/cva6_routing_congestion_map.jpeg',
+                        '/assets/cva6/stages/p21_img1.jpg',
                         'CVA6 Global Routing Congestion Heatmap'
                       )
                     }
                     className="relative aspect-square sm:aspect-[4/3] bg-[#081325] border border-[#334155] rounded-[2px] overflow-hidden cursor-pointer group"
                   >
                     <img
-                      src="/assets/congestion/cva6_routing_congestion_map.jpeg"
-                      alt="CVA6 Routing Congestion Heatmap"
+                      src="/assets/cva6/stages/p21_img1.jpg"
+                      alt="Final Congestion of the CVA6 Layout"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                     <div className="absolute inset-0 bg-[#081325]/30 group-hover:bg-transparent transition-colors flex items-center justify-center">
                       <span className="opacity-0 group-hover:opacity-100 px-3 py-1 text-xs font-mono bg-[#101B2D]/90 border border-[#22D3EE] text-[#22D3EE] rounded-[4px] transition-opacity">
-                        Click to Inspect (463×428)
+                        Click to Inspect (499×502)
                       </span>
                     </div>
                   </div>
 
                   <p className="text-xs text-[#94A3B8]">
-                    Layout viewer capture showing macro placement at bottom and active routing congestion heatmap across standard cell channels.
+                    Final Post-Route CVA6 congestion map across the rearranged 24-SRAM macro floorplan (0.02% H / 0.15% V overflow, 0 DRC, 0 Glitch).
                   </p>
                 </div>
 
-                {/* Innovus Terminal Capture */}
+                {/* Innovus Final Hotspot & Overflow Terminal Captures */}
                 <div className="bg-[#1E293B] border border-[#334155] rounded-[4px] p-5 space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
@@ -335,46 +331,69 @@ export const TechnicalAnalysis: React.FC<TechnicalAnalysisProps> = ({ onOpenImag
                         Terminal Telemetry Capture
                       </h4>
                       <span className="text-[11px] font-mono text-[#F59E0B]">
-                        report_congestion -overflow -hotspot
+                        Final Hotspot &amp; Overflow Reports
                       </span>
                     </div>
                     <button
                       onClick={() =>
                         onOpenImage(
-                          '/assets/congestion/congestion_overflow_report.jpeg',
-                          'Innovus Congestion Overflow Console Output'
+                          '/assets/cva6/stages/p22_img1.jpg',
+                          'Final Post-Route Overflow Terminal Report'
                         )
                       }
                       className="p-1.5 text-[#94A3B8] hover:text-[#22D3EE] border border-[#334155] rounded-[4px] transition-colors"
-                      title="Inspect full terminal log in Lightbox"
+                      title="Inspect final overflow log in Lightbox"
                     >
                       <Maximize2 className="w-4 h-4" />
                     </button>
                   </div>
 
-                  <div
-                    onClick={() =>
-                      onOpenImage(
-                        '/assets/congestion/congestion_overflow_report.jpeg',
-                        'Innovus Congestion Overflow Console Output'
-                      )
-                    }
-                    className="relative aspect-[2/1] bg-[#081325] border border-[#334155] rounded-[2px] overflow-hidden cursor-pointer group"
-                  >
-                    <img
-                      src="/assets/congestion/congestion_overflow_report.jpeg"
-                      alt="Cadence Innovus Congestion Overflow Console Output"
-                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
-                    />
-                    <div className="absolute inset-0 bg-[#081325]/20 group-hover:bg-transparent transition-colors flex items-center justify-center">
-                      <span className="opacity-0 group-hover:opacity-100 px-3 py-1 text-xs font-mono bg-[#101B2D]/90 border border-[#22D3EE] text-[#22D3EE] rounded-[4px] transition-opacity">
-                        View Raw Terminal Log (904×457)
-                      </span>
+                  <div className="space-y-3">
+                    <div
+                      onClick={() =>
+                        onOpenImage(
+                          '/assets/cva6/stages/p21_img2.png',
+                          'Final Post-Route Hotspot Terminal Report'
+                        )
+                      }
+                      className="relative aspect-[3.2/1] bg-[#081325] border border-[#334155] rounded-[2px] overflow-hidden cursor-pointer group"
+                    >
+                      <img
+                        src="/assets/cva6/stages/p21_img2.png"
+                        alt="Final Post-Route HotSpot Bounding Boxes Terminal Report"
+                        className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
+                      />
+                      <div className="absolute inset-0 bg-[#081325]/20 group-hover:bg-transparent transition-colors flex items-center justify-center">
+                        <span className="opacity-0 group-hover:opacity-100 px-3 py-1 text-xs font-mono bg-[#101B2D]/90 border border-[#22D3EE] text-[#22D3EE] rounded-[4px] transition-opacity">
+                          Inspect Final Hotspot Report (1210×369)
+                        </span>
+                      </div>
+                    </div>
+
+                    <div
+                      onClick={() =>
+                        onOpenImage(
+                          '/assets/cva6/stages/p22_img1.jpg',
+                          'Final Post-Route Overflow Terminal Report'
+                        )
+                      }
+                      className="relative aspect-[1.7/1] bg-[#081325] border border-[#334155] rounded-[2px] overflow-hidden cursor-pointer group"
+                    >
+                      <img
+                        src="/assets/cva6/stages/p22_img1.jpg"
+                        alt="Final Post-Route Overflow 452 Terminal Report"
+                        className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
+                      />
+                      <div className="absolute inset-0 bg-[#081325]/20 group-hover:bg-transparent transition-colors flex items-center justify-center">
+                        <span className="opacity-0 group-hover:opacity-100 px-3 py-1 text-xs font-mono bg-[#101B2D]/90 border border-[#22D3EE] text-[#22D3EE] rounded-[4px] transition-opacity">
+                          Inspect Final Overflow Report (506×296)
+                        </span>
+                      </div>
                     </div>
                   </div>
 
                   <p className="text-xs text-[#94A3B8]">
-                    Direct terminal output demonstrating usage wirelength (3.102e+06um H / 2.884e+06um V) and overflow summation.
+                    Direct terminal output demonstrating final post-route wirelength (2.936e+06µm H / 2.443e+06µm V), 452 total overflow tracks, and 0.52 max normalized hotspot score.
                   </p>
                 </div>
               </div>
@@ -531,7 +550,7 @@ export const TechnicalAnalysis: React.FC<TechnicalAnalysisProps> = ({ onOpenImag
                     <li className="flex items-start gap-2">
                       <span className="text-[#22D3EE]">▸</span>
                       <span>
-                        <strong>Macro Footprint Displacement:</strong> The 24 SRAM macros occupy approximately 50-60% of the die perimeter, naturally concentrating the ~100K standard cells into the central and upper core area.
+                        <strong>Macro Footprint Displacement:</strong> The 24 SRAM macros occupy a major portion of the lower and side die perimeter, concentrating the ~200,200 leaf instances into the central and upper standard-cell core.
                       </span>
                     </li>
                     <li className="flex items-start gap-2">

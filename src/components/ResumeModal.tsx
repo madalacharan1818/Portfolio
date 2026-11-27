@@ -67,55 +67,51 @@ VLSI PHYSICAL DESIGN ENGINEER
 Hyderabad, India | 8688236555 | madalacharan1818@gmail.com
 LinkedIn: https://www.linkedin.com/in/charan-madala-b8072321b
 GitHub: https://github.com/madalacharan1818
+Portfolio: https://charan-madala-vlsi-physical-design-portfolio.ai.studio/
 
 PROFESSIONAL SUMMARY
-Electronics and Communication graduate building a career in VLSI Physical Design, with a strong foundation in CMOS, digital design, and Verilog HDL and hands-on RTL-to-GDS experience using Cadence Genus and Innovus. Practical exposure to synthesis, floorplanning, macro placement, power planning, placement, and clock tree synthesis, gained on a CVA6 RISC-V processor (approx. 100K instances, 24 macros), an AES cryptographic core, and multi-clock synthesis test cases. Skilled in Tcl scripting and Linux for flow automation and report analysis.
-
-Career Goal: To grow as a Physical Design Engineer by contributing to block- and chip-level implementation, and to deepen my expertise in timing optimization and timing closure on advanced, high-performance designs, progressing toward sign-off and ownership of complete physical design flows.
+Electronics and Communication Engineering graduate specializing in VLSI Physical Design, with hands-on experience in RTL-to-GDS implementation using Cadence Genus and Innovus. Practical exposure to synthesis, floorplanning, macro placement, power planning, standard-cell placement, timing analysis and congestion analysis. Worked on a large-scale CVA6 RISC-V processor, AES cryptographic core and multi-clock synthesis designs. Proficient in Tcl scripting, Linux and physical design report analysis, with a strong foundation in CMOS, digital design and Verilog HDL.
 
 TECHNICAL SKILLS
-EDA Tools: Cadence Genus, Cadence Innovus | HDL: Verilog | Scripting / OS: Tcl, Linux
+EDA Tools: Cadence Genus, Cadence Innovus
 Physical Design: Synthesis, Floorplanning, Macro Placement, Power Planning, Placement, CTS
-Fundamentals: CMOS, Digital Design, Combinational and Sequential Logic
-Design Concepts: Clock Domains, Generated Clocks, Standard Cells, Timing Constraints
+Timing & Analysis: Setup Timing, WNS, TNS, Slack Analysis, Timing Constraints, Congestion Analysis
+Fundamentals: CMOS, Digital Design, Sequential and Combinational Logic, Clock Domains, Generated Clocks, Standard Cells
+HDL: Verilog
+Scripting / OS: Tcl, Linux
 
 VLSI TRAINING
-Physical Design Training | Sumedha IT (June 2026 – December 2026)
-- RTL-to-GDS implementation using Cadence Genus and Innovus, covering floorplanning, macro placement, power planning, placement, and clock tree synthesis.
-- Practicing Tcl scripting and Linux commands for design automation and implementation analysis.
+Physical Design Training | Sumedha IT | June 2026 – December 2026
+- RTL-to-GDS implementation using Cadence Genus and Innovus, covering synthesis, floorplanning, macro placement, power planning, placement and clock tree synthesis.
+- Practicing Tcl scripting, Linux commands, timing analysis and implementation report analysis.
 
 VLSI PROJECTS
-1. CVA6 RISC-V Processor | Physical Design | CTS In Progress
-Tools: Cadence Genus, Cadence Innovus | Target: 1.5 ns clock period
-- Implementing the CVA6 RISC-V processor through the RTL-to-GDS flow; completed synthesis and standard-cell placement, and currently progressing through clock tree synthesis.
-- Handling a large design of approx. 100K instances and 24 macros, which requires careful macro placement and power planning.
-- Applied timing constraints for a single clock domain with a 1.5 ns target clock period, and analyzed implementation results at each stage.
-- Using Tcl scripts and Linux commands to automate tool runs and review implementation reports.
+CVA6 RISC-V Processor | Physical Design (CTS In Progress)
+Tools: Cadence Genus, Innovus | Target Clock: 1.5 ns
+- Implementing a large-scale RISC-V processor through the RTL-to-GDS flow; completed synthesis and standard-cell placement, with CTS in progress.
+- Implemented a design containing approximately 200K leaf instances, including 23,678 sequential cells, 176,522 combinational cells and 24 macros.
+- Achieved 52.54% floorplan utilization and performed placement-stage timing and congestion analysis using Innovus.
+- Analyzed setup timing with WNS of -0.351 ns and TNS of -69.462 ns; identified 1,211 violating paths in the reported all-path timing summary.
+- Evaluated routing congestion, identifying 164 reported overflow entries, and reviewed timing-critical path groups including reg2reg, in2reg and in2out.
+- Used Tcl scripting and Linux commands for flow automation, implementation execution and report analysis.
 
-2. AES Core | Cryptographic Engine
-Tools: Cadence Genus, Cadence Innovus | Target: 1 ns clock period
-- Performed synthesis and placement of an AES-based cryptographic hardware block with approx. 10K standard cells and a single clock domain.
-- Implemented the design against an aggressive 1 ns target clock period, applying timing constraints during synthesis.
-- Gained practical exposure to the physical implementation of a cryptographic block and the effect of tight timing targets on the flow.
+AES Core | Cryptographic Engine
+Tools: Cadence Genus, Innovus | Target Clock: 1 ns
+- Performed synthesis and placement of an AES cryptographic hardware block containing approximately 10K standard cells with a single clock domain.
+- Applied timing constraints and analyzed implementation behavior under an aggressive 1 ns clock target.
 
-3. Multi-Clock Design | Synthesis Test Cases
-Tools: Cadence Genus | Scope: 3 clock domains, approx. 1K standard cells
-- Synthesized test designs containing three clock domains, including a generated clock.
-- Practiced writing multiple clock definitions and generated-clock constraints and verifying them during synthesis.
-- Built a clear understanding of how clock definitions in the constraints affect timing analysis across domains.
+Multi-Clock Design | Synthesis Test Cases
+Tools: Cadence Genus | 3 Clock Domains | Approx. 1K Cells
+- Synthesized designs with three clock domains, including generated-clock configurations.
+- Practiced multiple clock definitions, generated-clock constraints and timing verification across clock domains.
 
 EDUCATION
-- M.Sc. Computing and Technology, Northumbria University (Jan 2022 – Jan 2024), Result: 61/100
-- B.Tech. Electronics and Communication Engineering, Sathyabama University, Chennai (Jun 2017 – May 2021), CGPA: 7.3/10
+- M.Sc. Computing and Technology | Northumbria University (Jan 2022 – Jan 2024) | Result: 61/100
+- B.Tech. Electronics and Communication Engineering | Sathyabama University, Chennai (Jun 2017 – May 2021) | CGPA: 7.3/10
 
 CERTIFICATIONS
 - NPTEL – Data Structures and Computing with Python
-- Coursera – Introduction to VLSI Flow
-
-LANGUAGES
-- English – Professional Working Proficiency
-- Telugu – Native
-- Hindi – Conversational`;
+- Coursera – Introduction to VLSI Flow`;
 
     navigator.clipboard.writeText(resumeText);
     setCopied(true);
@@ -141,13 +137,13 @@ LANGUAGES
         {/* Header Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-[#334155] bg-[#101B2D]">
           <div className="flex items-center gap-3">
-            <span className="font-mono text-xs font-semibold text-[#22D3EE] uppercase tracking-wider flex items-center gap-1.5">
+            <span id="resume-modal-title" className="font-mono text-xs font-semibold text-[#22D3EE] uppercase tracking-wider flex items-center gap-1.5">
               <FileText className="w-4 h-4 text-[#22D3EE]" />
-              Charan_Madala_PD.pdf
+              Charan_Madala_VLSI_Physical_Design_Resume.pdf
             </span>
             <span className="hidden sm:inline text-xs text-[#94A3B8]">·</span>
             <span className="hidden sm:inline text-xs font-mono text-[#94A3B8]">
-              Verified Physical Design Résumé (106 KB)
+              Official Physical Design Résumé (109 KB)
             </span>
           </div>
 
@@ -190,7 +186,7 @@ LANGUAGES
 
             {/* Open Raw in New Tab */}
             <a
-              href="/assets/charan_madala_PD_resume.pdf"
+              href="/assets/Charan_Madala_VLSI_Physical_Design_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="p-1.5 text-[#94A3B8] hover:text-[#22D3EE] border border-[#334155] hover:border-[#22D3EE] rounded-[4px] transition-colors"
@@ -230,7 +226,7 @@ LANGUAGES
               {/* Embedded PDF Viewer */}
               <div className="w-full max-w-4xl h-[70vh] bg-[#101B2D] border border-[#334155] rounded-[4px] overflow-hidden shadow-lg relative">
                 <object
-                  data="/assets/charan_madala_PD_resume.pdf"
+                  data="/assets/Charan_Madala_VLSI_Physical_Design_Resume.pdf"
                   type="application/pdf"
                   className="w-full h-full"
                 >
@@ -318,6 +314,14 @@ LANGUAGES
                   >
                     GitHub
                   </a>
+                  <span>|</span>
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="text-cyan-800 hover:underline cursor-pointer"
+                  >
+                    Portfolio
+                  </button>
                 </div>
               </div>
 
@@ -327,10 +331,7 @@ LANGUAGES
                   Professional Summary
                 </h2>
                 <p className="text-xs text-slate-800 leading-relaxed text-justify">
-                  Electronics and Communication graduate building a career in VLSI Physical Design, with a strong foundation in CMOS, digital design, and Verilog HDL and hands-on RTL-to-GDS experience using Cadence Genus and Innovus. Practical exposure to synthesis, floorplanning, macro placement, power planning, placement, and clock tree synthesis, gained on a CVA6 RISC-V processor (approx. 100K instances, 24 macros), an AES cryptographic core, and multi-clock synthesis test cases. Skilled in Tcl scripting and Linux for flow automation and report analysis.
-                </p>
-                <p className="text-xs text-slate-800 leading-relaxed mt-2 text-justify">
-                  <strong>Career Goal:</strong> To grow as a Physical Design Engineer by contributing to block- and chip-level implementation, and to deepen my expertise in timing optimization and timing closure on advanced, high-performance designs, progressing toward sign-off and ownership of complete physical design flows.
+                  Electronics and Communication Engineering graduate specializing in VLSI Physical Design, with hands-on experience in RTL-to-GDS implementation using Cadence Genus and Innovus. Practical exposure to synthesis, floorplanning, macro placement, power planning, standard-cell placement, timing analysis and congestion analysis. Worked on a large-scale CVA6 RISC-V processor, AES cryptographic core and multi-clock synthesis designs. Proficient in Tcl scripting, Linux and physical design report analysis, with a strong foundation in CMOS, digital design and Verilog HDL.
                 </p>
               </div>
 
@@ -341,16 +342,19 @@ LANGUAGES
                 </h2>
                 <div className="text-xs text-slate-800 space-y-1">
                   <div>
-                    <strong>EDA Tools:</strong> Cadence Genus, Cadence Innovus &nbsp;|&nbsp; <strong>HDL:</strong> Verilog &nbsp;|&nbsp; <strong>Scripting / OS:</strong> Tcl, Linux
+                    <strong>EDA Tools:</strong> Cadence Genus, Cadence Innovus
                   </div>
                   <div>
                     <strong>Physical Design:</strong> Synthesis, Floorplanning, Macro Placement, Power Planning, Placement, CTS
                   </div>
                   <div>
-                    <strong>Fundamentals:</strong> CMOS, Digital Design, Combinational and Sequential Logic
+                    <strong>Timing &amp; Analysis:</strong> Setup Timing, WNS, TNS, Slack Analysis, Timing Constraints, Congestion Analysis
                   </div>
                   <div>
-                    <strong>Design Concepts:</strong> Clock Domains, Generated Clocks, Standard Cells, Timing Constraints
+                    <strong>Fundamentals:</strong> CMOS, Digital Design, Sequential and Combinational Logic, Clock Domains, Generated Clocks, Standard Cells &nbsp;<strong>HDL:</strong> Verilog
+                  </div>
+                  <div>
+                    <strong>Scripting / OS:</strong> Tcl, Linux
                   </div>
                 </div>
               </div>
@@ -366,10 +370,10 @@ LANGUAGES
                 </div>
                 <ul className="list-disc list-outside ml-4 text-xs text-slate-800 space-y-1 mt-1">
                   <li>
-                    RTL-to-GDS implementation using Cadence Genus and Innovus, covering floorplanning, macro placement, power planning, placement, and clock tree synthesis.
+                    RTL-to-GDS implementation using Cadence Genus and Innovus, covering synthesis, floorplanning, macro placement, power planning, placement and clock tree synthesis.
                   </li>
                   <li>
-                    Practicing Tcl scripting and Linux commands for design automation and implementation analysis.
+                    Practicing Tcl scripting, Linux commands, timing analysis and implementation report analysis.
                   </li>
                 </ul>
               </div>
@@ -384,23 +388,29 @@ LANGUAGES
                 <div className="mb-4">
                   <div className="flex justify-between items-baseline text-xs font-bold text-slate-900 font-sans">
                     <span>CVA6 RISC-V Processor | Physical Design</span>
-                    <span className="italic text-slate-700">CTS In Progress</span>
+                    <span className="italic font-normal text-slate-700">CTS In Progress</span>
                   </div>
                   <div className="text-xs italic text-slate-700 mb-1">
-                    Tools: Cadence Genus, Cadence Innovus &nbsp;|&nbsp; Target: 1.5 ns clock period
+                    Tools: Cadence Genus, Innovus &nbsp;|&nbsp; Target Clock: 1.5 ns
                   </div>
                   <ul className="list-disc list-outside ml-4 text-xs text-slate-800 space-y-1">
                     <li>
-                      Implementing the CVA6 RISC-V processor through the RTL-to-GDS flow; completed synthesis and standard-cell placement, and currently progressing through clock tree synthesis.
+                      Implementing a large-scale RISC-V processor through the RTL-to-GDS flow; completed synthesis and standard-cell placement, with CTS in progress.
                     </li>
                     <li>
-                      Handling a large design of approx. 100K instances and 24 macros, which requires careful macro placement and power planning.
+                      Implemented a design containing approximately 200K leaf instances, including 23,678 sequential cells, 176,522 combinational cells and 24 macros.
                     </li>
                     <li>
-                      Applied timing constraints for a single clock domain with a 1.5 ns target clock period, and analyzed implementation results at each stage.
+                      Achieved 52.54% floorplan utilization and performed placement-stage timing and congestion analysis using Innovus.
                     </li>
                     <li>
-                      Using Tcl scripts and Linux commands to automate tool runs and review implementation reports.
+                      Analyzed setup timing with WNS of -0.351 ns and TNS of -69.462 ns; identified 1,211 violating paths in the reported all-path timing summary.
+                    </li>
+                    <li>
+                      Evaluated routing congestion, identifying 164 reported overflow entries, and reviewed timing-critical path groups including reg2reg, in2reg and in2out.
+                    </li>
+                    <li>
+                      Used Tcl scripting and Linux commands for flow automation, implementation execution and report analysis.
                     </li>
                   </ul>
                 </div>
@@ -411,17 +421,14 @@ LANGUAGES
                     <span>AES Core | Cryptographic Engine</span>
                   </div>
                   <div className="text-xs italic text-slate-700 mb-1">
-                    Tools: Cadence Genus, Cadence Innovus &nbsp;|&nbsp; Target: 1 ns clock period
+                    Tools: Cadence Genus, Innovus &nbsp;|&nbsp; Target Clock: 1 ns
                   </div>
                   <ul className="list-disc list-outside ml-4 text-xs text-slate-800 space-y-1">
                     <li>
-                      Performed synthesis and placement of an AES-based cryptographic hardware block with approx. 10K standard cells and a single clock domain.
+                      Performed synthesis and placement of an AES cryptographic hardware block containing approximately 10K standard cells with a single clock domain.
                     </li>
                     <li>
-                      Implemented the design against an aggressive 1 ns target clock period, applying timing constraints during synthesis.
-                    </li>
-                    <li>
-                      Gained practical exposure to the physical implementation of a cryptographic block and the effect of tight timing targets on the flow.
+                      Applied timing constraints and analyzed implementation behavior under an aggressive 1 ns clock target.
                     </li>
                   </ul>
                 </div>
@@ -432,17 +439,14 @@ LANGUAGES
                     <span>Multi-Clock Design | Synthesis Test Cases</span>
                   </div>
                   <div className="text-xs italic text-slate-700 mb-1">
-                    Tools: Cadence Genus &nbsp;|&nbsp; Scope: 3 clock domains, approx. 1K standard cells
+                    Tools: Cadence Genus &nbsp;|&nbsp; 3 Clock Domains &nbsp;|&nbsp; Approx. 1K Cells
                   </div>
                   <ul className="list-disc list-outside ml-4 text-xs text-slate-800 space-y-1">
                     <li>
-                      Synthesized test designs containing three clock domains, including a generated clock.
+                      Synthesized designs with three clock domains, including generated-clock configurations.
                     </li>
                     <li>
-                      Practiced writing multiple clock definitions and generated-clock constraints and verifying them during synthesis.
-                    </li>
-                    <li>
-                      Built a clear understanding of how clock definitions in the constraints affect timing analysis across domains.
+                      Practiced multiple clock definitions, generated-clock constraints and timing verification across clock domains.
                     </li>
                   </ul>
                 </div>
@@ -478,24 +482,14 @@ LANGUAGES
               </div>
 
               {/* Certifications */}
-              <div className="mb-6">
+              <div>
                 <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2 font-sans">
                   Certifications
                 </h2>
-                <ul className="list-disc list-outside ml-4 text-xs text-slate-800 space-y-0.5">
+                <ul className="list-none text-xs text-slate-800 space-y-0.5">
                   <li>NPTEL – Data Structures and Computing with Python</li>
                   <li>Coursera – Introduction to VLSI Flow</li>
                 </ul>
-              </div>
-
-              {/* Languages */}
-              <div>
-                <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2 font-sans">
-                  Languages
-                </h2>
-                <div className="text-xs text-slate-800">
-                  English – Professional Working Proficiency &nbsp;|&nbsp; Telugu – Native &nbsp;|&nbsp; Hindi – Conversational
-                </div>
               </div>
             </div>
           )}
